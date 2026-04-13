@@ -21,23 +21,28 @@
       --radius:24px;
       --max:1420px;
     }
-    *{box-sizing:border-box}
+    *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
     body{
-      margin:0;
       font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-      color:var(--text);
-      line-height:1.62;
-      background:
-        radial-gradient(circle at 0% 0%, #dfe8ff 0, transparent 26%),
-        radial-gradient(circle at 100% 10%, #dbfff6 0, transparent 24%),
+      color:var(--text);line-height:1.62;
+      background:radial-gradient(circle at 0% 0%,#dfe8ff 0,transparent 26%),
+        radial-gradient(circle at 100% 10%,#dbfff6 0,transparent 24%),
         linear-gradient(180deg,#f7f9ff 0%,#edf3ff 40%,#f9fbff 100%);
+      min-height:100vh;
     }
     a{color:#2452d8}
+    ul{padding-left:18px}
+    li{margin-bottom:7px}
+
+    /* ── layout ── */
     .wrap{max-width:var(--max);margin:0 auto;padding:24px 18px 70px}
+
+    /* ── hero ── */
     .hero{
       background:linear-gradient(135deg,#5b67ff 0%,#7f5eff 45%,#1ec7a3 100%);
-      color:#fff;border-radius:34px;padding:34px;box-shadow:0 28px 58px rgba(78,82,212,.25);position:relative;overflow:hidden;
+      color:#fff;border-radius:34px;padding:34px;
+      box-shadow:0 28px 58px rgba(78,82,212,.25);position:relative;overflow:hidden;
     }
     .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.1)}
     .hero:before{width:260px;height:260px;right:-80px;top:-80px}
@@ -48,21 +53,23 @@
     .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
     .stat{padding:18px;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18)}
     .stat strong{display:block;font-size:28px;letter-spacing:-.04em}
-    .nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-    .nav a{text-decoration:none;color:#223460;font-weight:800;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.7)}
 
+    /* ── section base ── */
     .section{margin-top:22px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:30px;padding:28px;box-shadow:var(--shadow)}
     .section h2{margin:0 0 8px;font-size:32px;letter-spacing:-.03em}
     .lead{margin:0;color:var(--muted);font-size:15px}
     .note{margin-top:14px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#fff9ef 0%,#fff2d7 100%);border:1px solid #f4ddae;color:#78541d;font-size:14px}
     .note.blue{background:linear-gradient(135deg,#f7faff 0%,#eef5ff 100%);border-color:#dbe8ff;color:#35507f}
+    .note ul{margin-top:8px}
 
+    /* ── grids ── */
     .grid-2,.grid-3,.grid-4{display:grid;gap:16px;margin-top:16px}
     .grid-2{grid-template-columns:repeat(2,1fr)}
     .grid-3{grid-template-columns:repeat(3,1fr)}
     .grid-4{grid-template-columns:repeat(4,1fr)}
 
-    .card,.route-card,.cost-card,.source-card,.mini{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+    /* ── cards ── */
+    .card,.route-card,.cost-card,.source-card,.mini,.info-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
     .badge{display:inline-block;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:10px}
     .b-blue{background:#edf2ff;color:var(--blue)}
     .b-mint{background:#e8fff8;color:#0e9d80}
@@ -70,15 +77,16 @@
     .b-pink{background:#ffe8f0;color:#d83f77}
     .b-violet{background:#f1ebff;color:#6c43d7}
     .b-sky{background:#e8f7ff;color:#1081c0}
-    .route-card h3,.cost-card h3,.card h3{margin:0 0 8px;font-size:22px;letter-spacing:-.02em}
+    .card h3,.cost-card h3,.info-card h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
     .subhead{font-size:14px;color:var(--muted);margin:0 0 10px}
     .price{display:inline-block;padding:8px 12px;border-radius:999px;background:#eef7ff;color:#1c59c3;font-size:13px;font-weight:800;margin-bottom:10px}
     .price.orange{background:#fff2e6;color:#c76a16}
     .price.pink{background:#ffe7ef;color:#d5457a}
     .price.mint{background:#e8fff8;color:#0d9a7e}
-    ul{margin:0;padding-left:18px}
-    li{margin-bottom:7px}
+    .price.violet{background:#f1ebff;color:#6c43d7}
+    .price.sky{background:#e8f7ff;color:#1081c0}
 
+    /* ── calculator ── */
     .calc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:16px}
     .field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
     .field{background:#fafcff;border:1px solid var(--line);border-radius:18px;padding:14px}
@@ -86,7 +94,8 @@
     .field input,.field select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #cddbfa;background:#fff;font-size:15px;color:var(--text)}
     .helper{margin-top:7px;font-size:12px;color:#74819d}
     .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-    button{border:0;border-radius:14px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,#5a67ff 0%,#22a7f0 100%);box-shadow:0 14px 26px rgba(70,105,234,.22)}
+    button{border:0;border-radius:14px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,#5a67ff 0%,#22a7f0 100%);box-shadow:0 14px 26px rgba(70,105,234,.22);transition:opacity .15s}
+    button:hover{opacity:.88}
     button.secondary{background:#eef3ff;color:#31448f;border:1px solid #d8e2fb;box-shadow:none}
     .result{margin-top:14px;padding:20px;border-radius:22px;background:linear-gradient(135deg,#f7fbff 0%,#eef5ff 100%);border:1px solid #dce8fe}
     .result-total{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
@@ -99,467 +108,1023 @@
     .stage-item strong{display:block;font-size:15px}
     .stage-item span{color:var(--muted);font-size:13px}
 
-    .stage-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-    .stage-tabs a{text-decoration:none;font-weight:800;padding:10px 14px;border-radius:999px;background:#f4f7ff;border:1px solid var(--line);color:#29375e}
+    /* ── TAB NAVIGATION ── */
+    .tab-nav-wrap{
+      position:sticky;top:0;z-index:100;
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+      margin-top:22px;
+      border-radius:24px 24px 0 0;
+      box-shadow:0 4px 24px rgba(66,95,177,.08);
+    }
+    .tab-nav{
+      display:flex;overflow-x:auto;gap:4px;padding:10px 14px;
+      scrollbar-width:none;
+    }
+    .tab-nav::-webkit-scrollbar{display:none}
+    .tab-btn{
+      flex-shrink:0;
+      padding:12px 22px;
+      border-radius:999px;
+      border:none;
+      background:transparent;
+      font-size:15px;font-weight:800;
+      color:#66708a;
+      cursor:pointer;
+      transition:all .2s;
+      box-shadow:none;
+      position:relative;
+    }
+    .tab-btn:hover{background:#f0f4ff;color:var(--text)}
+    .tab-btn.active{
+      background:linear-gradient(135deg,#5a67ff 0%,#22a7f0 100%);
+      color:#fff;
+      box-shadow:0 8px 20px rgba(70,105,234,.28);
+    }
+    .tab-emoji{font-size:18px;margin-right:6px}
 
-    .table-wrap{overflow:auto;margin-top:14px}
-    table{width:100%;border-collapse:collapse;min-width:760px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-    th,td{padding:14px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:14px}
-    th{background:#f8fbff;color:#36435f;font-weight:800}
+    /* ── TAB PANELS ── */
+    .tab-panels{
+      background:rgba(255,255,255,.96);
+      border:1px solid var(--line);
+      border-top:none;
+      border-radius:0 0 30px 30px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+    .tab-panel{display:none}
+    .tab-panel.active{display:block}
+
+    .panel-hero{
+      display:flex;align-items:flex-start;gap:20px;
+      padding:24px;border-radius:24px;margin-bottom:24px;
+    }
+    .panel-hero.mint{background:linear-gradient(135deg,#e8fff8,#f4fffb);border:1px solid #b2f0e0}
+    .panel-hero.blue{background:linear-gradient(135deg,#eef2ff,#f4f7ff);border:1px solid #c8d8fb}
+    .panel-hero.violet{background:linear-gradient(135deg,#f3eeff,#f8f5ff);border:1px solid #d8c8fc}
+    .panel-hero.orange{background:linear-gradient(135deg,#fff4e8,#fffaf5);border:1px solid #fbd9b0}
+    .panel-hero-icon{font-size:52px;line-height:1}
+    .panel-hero-text h2{font-size:28px;letter-spacing:-.03em;margin-bottom:6px}
+    .panel-hero-text .meta{color:var(--muted);font-size:14px;margin-bottom:10px}
+    .panel-hero-text p{font-size:15px;color:#2d3a5c;max-width:820px}
+
+    .section-title{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:28px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line);color:var(--text)}
+    .section-title:first-of-type{margin-top:0}
+
+    /* ── route cards (tab panels) ── */
+    .route-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+    .route-card{
+      border-radius:22px;padding:20px;
+      border:1px solid var(--line);
+      background:#fff;
+      transition:transform .18s,box-shadow .18s;
+    }
+    .route-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(66,95,177,.12)}
+    .route-card h3{font-size:18px;letter-spacing:-.02em;margin:8px 0 6px}
+    .route-card .cost-tag{
+      display:inline-block;padding:5px 12px;
+      border-radius:999px;font-size:13px;font-weight:800;
+      margin-bottom:12px;
+    }
+    .tag-mint{background:#e8fff8;color:#0d9a7e}
+    .tag-blue{background:#edf2ff;color:var(--blue)}
+    .tag-orange{background:#fff2e6;color:#c76a16}
+    .tag-pink{background:#ffe8f0;color:#d83f77}
+    .tag-violet{background:#f1ebff;color:#6c43d7}
+    .tag-sky{background:#e8f7ff;color:#1081c0}
+    .route-card ul{font-size:14px;color:#3a4a6b}
+    .route-card .tip{
+      margin-top:12px;padding:10px 12px;
+      border-radius:12px;font-size:13px;
+      background:#fafcff;border:1px solid var(--line);
+      color:var(--muted);
+    }
+
+    /* ── comparison table ── */
+    .table-wrap{overflow:auto;margin-top:14px;border-radius:18px;border:1px solid var(--line)}
+    table{width:100%;border-collapse:collapse;min-width:720px}
+    th,td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:14px}
+    th{background:#f8fbff;color:#36435f;font-weight:800;font-size:13px}
     tr:last-child td{border-bottom:0}
+    tr:hover td{background:#fafcff}
 
+    /* ── checklist ── */
+    .checklist{list-style:none;padding:0;display:grid;gap:8px;margin-top:12px}
+    .checklist li{
+      padding:10px 14px;border-radius:14px;
+      background:#f8faff;border:1px solid var(--line);
+      font-size:14px;display:flex;gap:10px;align-items:flex-start;
+    }
+    .checklist li .ck{font-size:18px;flex-shrink:0;line-height:1.3}
+
+    /* ── timeline ── */
+    .timeline{position:relative;padding-left:28px;margin-top:14px}
+    .timeline:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line)}
+    .tl-item{position:relative;margin-bottom:18px}
+    .tl-item:last-child{margin-bottom:0}
+    .tl-dot{
+      position:absolute;left:-24px;top:4px;
+      width:14px;height:14px;border-radius:50%;
+      background:var(--blue);border:2px solid #fff;
+      box-shadow:0 0 0 3px rgba(79,108,255,.2);
+    }
+    .tl-year{font-size:12px;font-weight:800;color:var(--blue);margin-bottom:2px}
+    .tl-body{font-size:14px;color:#2d3a5c}
+
+    /* ── tip box ── */
+    .tip-box{
+      margin-top:14px;padding:16px 18px;
+      border-radius:18px;font-size:14px;
+      display:flex;gap:12px;align-items:flex-start;
+    }
+    .tip-box.yellow{background:#fffbf0;border:1px solid #f5e0a0;color:#7a5c1e}
+    .tip-box.green{background:#f0fff8;border:1px solid #a8ead4;color:#0d6b52}
+    .tip-box.blue{background:#f0f5ff;border:1px solid #bdd0f8;color:#2045cb}
+    .tip-box .tip-icon{font-size:22px;flex-shrink:0}
+
+    /* ── sources ── */
     .sources{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
     .source-card h4{margin:0 0 6px;font-size:16px}
     .source-card p{margin:0;color:var(--muted);font-size:13px}
+
     .footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
 
-    @media (max-width:1200px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3,.calc-grid,.sources{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+    /* ── responsive ── */
+    @media (max-width:1200px){
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .route-grid,.grid-3,.grid-4,.calc-grid,.sources{grid-template-columns:1fr 1fr}
+    }
     @media (max-width:760px){
       .wrap{padding:18px 14px 48px}
       .hero{padding:26px 20px}
       h1{font-size:34px}
-      .grid-2,.grid-4,.field-grid,.result-grid,.stats{grid-template-columns:1fr}
-      .section{padding:20px}
+      .grid-2,.grid-4,.field-grid,.result-grid,.stats,.route-grid,.sources{grid-template-columns:1fr}
+      .panel-hero{flex-direction:column;gap:12px}
+      .tab-panels{padding:20px}
       .stage-item{display:block}
+      .panel-hero-icon{font-size:40px}
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <div class="eyebrow">KOREA EDUCATION ROUTE GUIDE</div>
-      <h1>대한민국 교육 시스템 총정리</h1>
-      <p>
-        유치원, 초등학교, 중학교, 고등학교, 대학교를 단계별로 완전히 분리해 보여주고,
-        공공학교·사립학교·영유·대안학교·국제학교·외국인학교·해외대학까지 한 번에 비교할 수 있도록 재구성했습니다.
-        상단 계산기에서 아이 나이와 목표 루트를 고르면 <strong>현재 시점부터 대학 졸업까지의 누적 비용</strong>을 바로 계산할 수 있습니다.
-      </p>
-      <div class="stats">
-        <div class="stat"><strong>6-3-3</strong><span>한국 기본 초·중·고 학제</span></div>
-        <div class="stat"><strong>9년</strong><span>초·중 의무교육</span></div>
-        <div class="stat"><strong>고교 무상</strong><span>입학금·수업료·운영지원비·교과서비</span></div>
-        <div class="stat"><strong>해외대학 포함</strong><span>미국·영국·기타·저비용 EU 루트</span></div>
-      </div>
-      <nav class="nav">
-        <a href="#calculator">누적 비용 계산기</a>
-        <a href="#kindergarten">유치원</a>
-        <a href="#elementary">초등학교</a>
-        <a href="#middle">중학교</a>
-        <a href="#high">고등학교</a>
-        <a href="#university">대학교</a>
-        <a href="#sources">출처</a>
-      </nav>
-    </section>
+<div class="wrap">
 
-    <section class="section" id="calculator">
-      <h2>1. 내 아이 교육 루트 누적 비용 계산기</h2>
-      <p class="lead">현재 만 나이와 단계별 계획 루트를 선택하면, 현재 시점부터 대학 졸업까지의 예상 누적 비용을 계산합니다. 이미 지난 학제는 자동으로 제외하고, 현재 단계는 남은 연수만 반영합니다.</p>
-      <div class="note blue">이 계산기는 <strong>비교용 시뮬레이터</strong>입니다. 공립·유치원 지원·사교육비·대학 등록금은 공식 수치가 있는 항목을 우선 사용했고, 영유·사립초·대안학교·국제학교·외국인학교·해외대학은 학교·도시·환율에 따라 차이가 커서 <strong>대표 사례 기반 범위의 중앙값</strong>을 적용했습니다.</div>
-      <div class="calc-grid">
-        <div class="card">
-          <div class="field-grid">
-            <div class="field">
-              <label for="age">아이 현재 만 나이</label>
-              <input id="age" type="number" min="0" max="24" value="5" />
-              <div class="helper">예: 만 5세면 유치원 마지막 해, 만 6세면 초등학교 1학년으로 계산합니다.</div>
-            </div>
-            <div class="field">
-              <label for="target">대학 목표 방향</label>
-              <select id="target">
-                <option value="domestic_private">국내대학 중심</option>
-                <option value="us">해외대학 - 미국</option>
-                <option value="uk">해외대학 - 영국</option>
-                <option value="global_other">해외대학 - 캐나다/호주/싱가포르 등</option>
-                <option value="eu_budget">해외대학 - 독일/네덜란드 등 저비용 EU</option>
-              </select>
-              <div class="helper">대학교 단계 선택에도 반영됩니다.</div>
-            </div>
-            <div class="field">
-              <label for="kindergartenRoute">유치원 루트</label>
-              <select id="kindergartenRoute"></select>
-            </div>
-            <div class="field">
-              <label for="elementaryRoute">초등학교 루트</label>
-              <select id="elementaryRoute"></select>
-            </div>
-            <div class="field">
-              <label for="middleRoute">중학교 루트</label>
-              <select id="middleRoute"></select>
-            </div>
-            <div class="field">
-              <label for="highRoute">고등학교 루트</label>
-              <select id="highRoute"></select>
-            </div>
-            <div class="field" style="grid-column:1 / -1;">
-              <label for="universityRoute">대학교 루트</label>
-              <select id="universityRoute"></select>
-              <div class="helper">국내 일반대학, 국공립대, 미국·영국·기타 영어권·저비용 EU 루트를 포함합니다.</div>
-            </div>
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="eyebrow">KOREA EDUCATION ROUTE GUIDE</div>
+    <h1>대한민국 교육 시스템 총정리</h1>
+    <p>유치원부터 고등학교까지 단계별 탭으로 완전히 분리해 볼 수 있습니다.
+       각 단계의 루트별 비용·커리큘럼·선택 포인트를 깊게 다루고,
+       아래 계산기에서 누적 비용을 바로 시뮬레이션해보세요.</p>
+    <div class="stats">
+      <div class="stat"><strong>6-3-3</strong><span>한국 기본 초·중·고 학제</span></div>
+      <div class="stat"><strong>9년</strong><span>초·중 의무교육</span></div>
+      <div class="stat"><strong>고교 무상</strong><span>입학금·수업료·운영지원비·교과서비</span></div>
+      <div class="stat"><strong>4단계</strong><span>유치원 → 초등 → 중등 → 고등 탭 안내</span></div>
+    </div>
+  </section>
+
+  <!-- ── CALCULATOR ── -->
+  <section class="section" id="calculator">
+    <h2>누적 교육비 계산기</h2>
+    <p class="lead">현재 만 나이와 단계별 루트를 선택하면 현재 시점부터 대학 졸업까지의 예상 누적 비용을 계산합니다.</p>
+    <div class="note blue">이 계산기는 <strong>비교용 시뮬레이터</strong>입니다. 공식 수치가 있는 항목을 우선 사용하고, 없는 항목은 대표 사례 기반 중앙값을 적용했습니다.</div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="field-grid">
+          <div class="field">
+            <label for="age">아이 현재 만 나이</label>
+            <input id="age" type="number" min="0" max="24" value="5" />
+            <div class="helper">만 5세→유치원 마지막 해, 만 6세→초등 1학년으로 계산합니다.</div>
           </div>
-          <div class="btn-row">
-            <button id="calcBtn">누적 비용 계산하기</button>
-            <button class="secondary" id="resetBtn">기본값으로 되돌리기</button>
+          <div class="field">
+            <label for="target">대학 목표 방향</label>
+            <select id="target">
+              <option value="domestic_private">국내대학 중심</option>
+              <option value="us">해외대학 - 미국</option>
+              <option value="uk">해외대학 - 영국</option>
+              <option value="global_other">해외대학 - 캐나다/호주/싱가포르 등</option>
+              <option value="eu_budget">해외대학 - 독일/네덜란드 등 저비용 EU</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="kindergartenRoute">유치원 루트</label>
+            <select id="kindergartenRoute"></select>
+          </div>
+          <div class="field">
+            <label for="elementaryRoute">초등학교 루트</label>
+            <select id="elementaryRoute"></select>
+          </div>
+          <div class="field">
+            <label for="middleRoute">중학교 루트</label>
+            <select id="middleRoute"></select>
+          </div>
+          <div class="field">
+            <label for="highRoute">고등학교 루트</label>
+            <select id="highRoute"></select>
+          </div>
+          <div class="field" style="grid-column:1 / -1;">
+            <label for="universityRoute">대학교 루트</label>
+            <select id="universityRoute"></select>
           </div>
         </div>
-        <div class="card">
-          <div class="result" id="resultBox">
-            <div class="result-total">
-              <div>
-                <div style="font-size:13px;font-weight:800;color:#5b6b8c;">현재 시점부터 대학 졸업까지 예상 누적 비용</div>
-                <strong id="totalCost">-</strong>
-              </div>
-              <div style="max-width:280px;color:var(--muted);font-size:14px;">결과는 루트별 평균/대표값을 사용한 추정입니다. 특히 국제학교, 외국인학교, 해외대학은 도시·환율·기숙사 여부에 따라 차이가 커질 수 있습니다.</div>
-            </div>
-            <div class="result-grid">
-              <div class="mini"><div class="k">남은 교육 연수</div><div class="v" id="yearsLeft">-</div></div>
-              <div class="mini"><div class="k">연평균 환산</div><div class="v" id="avgPerYear">-</div></div>
-              <div class="mini"><div class="k">가장 비용 큰 단계</div><div class="v" id="maxStage">-</div></div>
-            </div>
-            <div class="stage-list" id="stageBreakdown"></div>
-          </div>
+        <div class="btn-row">
+          <button id="calcBtn">누적 비용 계산하기</button>
+          <button class="secondary" id="resetBtn">기본값으로 되돌리기</button>
         </div>
       </div>
-    </section>
-
-    <section class="section">
-      <h2>2. 학제 전체 구조 한눈에 보기</h2>
-      <p class="lead">아래 순서대로 학제가 이어집니다. 이 페이지는 각 단계를 완전히 분리해 설명하고, 부모가 실제로 고민하는 루트별 비용을 붙였습니다.</p>
-      <div class="stage-tabs">
-        <a href="#kindergarten">유치원 / 유아기</a>
-        <a href="#elementary">초등학교</a>
-        <a href="#middle">중학교</a>
-        <a href="#high">고등학교</a>
-        <a href="#university">대학교</a>
+      <div class="card">
+        <div class="result" id="resultBox">
+          <div class="result-total">
+            <div>
+              <div style="font-size:13px;font-weight:800;color:#5b6b8c;">현재 시점부터 대학 졸업까지 예상 누적 비용</div>
+              <strong id="totalCost">-</strong>
+            </div>
+            <div style="max-width:280px;color:var(--muted);font-size:14px;">루트별 평균/대표값을 사용한 추정입니다. 국제학교·해외대학은 도시·환율에 따라 차이가 크게 날 수 있습니다.</div>
+          </div>
+          <div class="result-grid">
+            <div class="mini"><div class="k">남은 교육 연수</div><div class="v" id="yearsLeft">-</div></div>
+            <div class="mini"><div class="k">연평균 환산</div><div class="v" id="avgPerYear">-</div></div>
+            <div class="mini"><div class="k">가장 비용 큰 단계</div><div class="v" id="maxStage">-</div></div>
+          </div>
+          <div class="stage-list" id="stageBreakdown"></div>
+        </div>
       </div>
-      <div class="grid-4">
-        <div class="route-card"><span class="badge b-mint">STEP 0</span><h3>유치원 · 유아기</h3><p class="subhead">만 3~5세</p><ul><li>공립유치원 / 사립유치원 / 영어유치원 / 대안형 유아교육</li><li>정부 지원 확대로 공립·사립의 실부담은 낮아지는 흐름</li><li>영유는 사실상 고강도 사교육 루트에 가깝습니다.</li></ul></div>
-        <div class="route-card"><span class="badge b-blue">STEP 1</span><h3>초등학교</h3><p class="subhead">6년</p><ul><li>공립초가 표준 경로</li><li>사립초, 국제·외국인학교, 대안학교로 갈라질 수 있음</li><li>실제 가계부담은 학비보다 사교육비에서 크게 갈립니다.</li></ul></div>
-        <div class="route-card"><span class="badge b-violet">STEP 2</span><h3>중학교</h3><p class="subhead">3년</p><ul><li>의무교육 구간</li><li>공립·사립중 + 대안학교 + 국제/외국인학교 트랙</li><li>고교와 대학 방향이 이 시기부터 더 선명해집니다.</li></ul></div>
-        <div class="route-card"><span class="badge b-orange">STEP 3~4</span><h3>고등학교 → 대학교</h3><p class="subhead">3년 + 3~4년</p><ul><li>일반고·특목/자사·대안·국제/외국인학교 등으로 분화</li><li>국내대학 루트와 해외대학 루트가 비용을 크게 갈라놓습니다.</li></ul></div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" id="kindergarten">
-      <h2>3. 유치원 단계: 어떤 루트가 있나</h2>
-      <p class="lead">만 3~5세 구간입니다. 비용은 정부 지원 반영 후 학부모 실부담 또는 대표적인 민간비용을 기준으로 봐야 합니다.</p>
-      <div class="grid-4" id="kindergartenCards"></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>루트</th><th>연간 대표 비용</th><th>설명</th><th>출처/근거</th></tr></thead>
-          <tbody id="kindergartenTable"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section" id="elementary">
-      <h2>4. 초등학교 단계: 어떤 루트가 있나</h2>
-      <p class="lead">초등학교는 공립초가 가장 표준적이지만, 실제 비교는 공립 기본형, 공립+사교육형, 사립초, 국제·외국인학교, 대안학교 사이에서 이뤄집니다.</p>
-      <div class="grid-4" id="elementaryCards"></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>루트</th><th>연간 대표 비용</th><th>설명</th><th>출처/근거</th></tr></thead>
-          <tbody id="elementaryTable"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section" id="middle">
-      <h2>5. 중학교 단계: 어떤 루트가 있나</h2>
-      <p class="lead">중학교는 의무교육 구간이라 학교 납입금 자체는 낮지만, 학원비·입시 준비·영어 유지비에 따라 총액 차이가 커집니다.</p>
-      <div class="grid-4" id="middleCards"></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>루트</th><th>연간 대표 비용</th><th>설명</th><th>출처/근거</th></tr></thead>
-          <tbody id="middleTable"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section" id="high">
-      <h2>6. 고등학교 단계: 어떤 루트가 있나</h2>
-      <p class="lead">고교는 무상교육이지만, 입시 트랙과 해외진학 트랙에 따라 체감 비용이 매우 다르게 나타납니다.</p>
-      <div class="grid-4" id="highCards"></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>루트</th><th>연간 대표 비용</th><th>설명</th><th>출처/근거</th></tr></thead>
-          <tbody id="highTable"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section" id="university">
-      <h2>7. 대학교 단계: 국내대학 vs 해외대학</h2>
-      <p class="lead">이번 완성형 버전에서는 대학 단계에 <strong>해외대학 루트</strong>를 명시적으로 넣었습니다. 국내 대학만이 아니라 미국, 영국, 기타 영어권, 저비용 EU 루트를 분기해서 볼 수 있습니다.</p>
-      <div class="grid-4" id="universityCards"></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>루트</th><th>연간 대표 비용</th><th>기본 재학연한</th><th>설명 / 출처</th></tr></thead>
-          <tbody id="universityTable"></tbody>
-        </table>
-      </div>
-      <div class="note">해외대학 비용은 <strong>학비 + 생활비</strong>를 함께 본 대표 범위입니다. 학교 랭크, 전공, 도시, 기숙사, 환율, 장학금 여부에 따라 실제값은 크게 달라집니다. 따라서 이 페이지의 해외대학 수치는 “청구서”가 아니라 “방향성 비교용 총액 감각”으로 보는 것이 맞습니다.</div>
-    </section>
-
-    <section class="section" id="sources">
-      <h2>8. 출처</h2>
-      <p class="lead">공식 자료를 우선 배치하고, 공식 평균이 없는 영역은 대표 기사와 학교 공식 홈페이지를 병기했습니다.</p>
-      <div class="sources" id="sourceCards"></div>
-      <div class="note blue">
-        <ul>
-          <li>공립·사립 유치원 지원, 고교 무상교육, 초중고 사교육비, 4년제 대학 평균 등록금은 공공/정부 자료를 우선 반영했습니다.</li>
-          <li>영유, 사립초, 대안학교, 국제학교·외국인학교는 전국 단일 평균이 없거나 편차가 매우 커서 대표 공개 사례값을 사용했습니다.</li>
-          <li>해외대학 루트는 국내 공식 단일 평균이 없으므로 일반적인 학비·생활비 범위를 기준으로 한 대표값입니다.</li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="footer">Updated for the user-requested “완성형 버전” with overseas university routes included.</div>
+  <!-- ── TAB NAVIGATION ── -->
+  <div class="tab-nav-wrap">
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="kindergarten"><span class="tab-emoji">🌱</span>유치원</button>
+      <button class="tab-btn" data-tab="elementary"><span class="tab-emoji">📚</span>초등학교</button>
+      <button class="tab-btn" data-tab="middle"><span class="tab-emoji">📐</span>중학교</button>
+      <button class="tab-btn" data-tab="high"><span class="tab-emoji">🎓</span>고등학교</button>
+    </nav>
   </div>
 
-  <script>
-    const sources = {
-      karic: { title: 'KARIC - 한국 교육제도', url: 'https://www.karic.kr/com/cmm/EgovContentView.do?menuNo=2110101000', desc: '한국의 학제 구조와 교육 단계 설명' },
-      moe_hs: { title: '교육부 - 고등학교 무상교육', url: 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=295&boardSeq=101219&lev=0&m=020401&opType=N&page=1&s=moe&searchType=null&statusYN=W', desc: '고교 무상교육 시행 항목' },
-      private_ed: { title: '국가통계/교육부 - 2025 초중고 사교육비 조사', url: 'https://mods.go.kr/board.es?act=view&bid=245&bodo_b_type=all&keyField=T&keyWord=&list_no=443953&mid=a10301010000&nPage=1', desc: '초등 43.3만, 중등 46.1만, 고등 49.9만(월평균)' },
-      korea_2026: { title: '정책브리핑 - 2026년 4~5세 무상교육·보육 확대', url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148958981', desc: '4~5세 지원 확대 정책' },
-      korea_2025: { title: '정책브리핑 - 2025년 하반기 5세 교육비·보육료 지원', url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148946743', desc: '사립유치원 월 11만, 공립유치원 월 2만 추가 지원' },
-      newsis_eng: { title: '뉴시스 - 서울 영어유치원 비용 보도', url: 'https://www.newsis.com/view/NISX20250610_0003206753', desc: '서울 영어유치원 월평균 135만6365원 수준 보도' },
-      mt_eng: { title: '머니투데이 - 영유 월평균 비용 보도', url: 'https://www.mt.co.kr/policy/2025/03/13/2025031310213963136', desc: '영유 월평균 154만5000원 수준 보도' },
-      private_elem: { title: '사립초 평균 학비 기사(대표 사례)', url: 'https://www.mk.co.kr/news/society/11266327', desc: '사립초 연간 학비 약 1,241만원 수준 기사' },
-      alt_school: { title: '서울경제 - 대안학교 평균 학비 기사', url: 'https://www.sedaily.com/NewsView/2GQ90W4V4P', desc: '연 평균 718만원, 통합형 844만원 수준 보도' },
-      alt_case: { title: '안골마을학교 - 비용 사례', url: 'https://angolmaeulschool.org/admissions/', desc: '비인가 대안교육기관 실제 비용 사례' },
-      sis: { title: 'Seoul International School - Tuition', url: 'https://www.siskorea.org/admissions/tuition-fees', desc: '국제학교 대표 사례' },
-      dalton: { title: 'Dalton School - Tuition', url: 'https://daltonschool.kr/admission/tuition.php', desc: '국제학교 대표 사례' },
-      sfs: { title: 'Seoul Foreign School - Tuition & Fees', url: 'https://www.seoulforeign.org/admissions/tuition-and-fees', desc: '외국인학교 대표 사례' },
-      academyinfo: { title: '교육부 2025년 4월 대학정보공시 분석 결과', url: 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=103257&lev=0&m=020402&opType=N&page=1&s=moe&searchType=null&statusYN=W', desc: '4년제 평균 등록금 710.65만원' },
-      academyinfo_mobile: { title: '대학알리미 모바일', url: 'https://m.academyinfo.go.kr/', desc: '평균 등록금 조회용 포털' }
-    };
+  <!-- ── TAB PANELS ── -->
+  <div class="tab-panels">
 
-    const stageData = {
-      kindergarten: [
-        { id:'public_k', name:'공립유치원', annual:240000, years:3, label:'연 24만원', color:'mint', desc:'정부 추가 지원 기준 월 2만원 수준의 실부담 가정', source:['korea_2025','korea_2026'] },
-        { id:'private_k', name:'사립유치원', annual:1320000, years:3, label:'연 132만원', color:'blue', desc:'추가 지원 기준 월 11만원 수준의 학부모 부담', source:['korea_2025','korea_2026'] },
-        { id:'english_k', name:'영어유치원(영유)', annual:17400000, years:3, label:'연 1,740만원', color:'orange', desc:'월 135만~154만원 보도치의 중간값 수준', source:['newsis_eng','mt_eng'] },
-        { id:'alt_early', name:'대안형 유아교육', annual:6000000, years:3, label:'연 600만원(추정)', color:'violet', desc:'기관별 편차가 매우 커 대표 추정치 사용', source:['alt_case'] }
-      ],
-      elementary: [
-        { id:'public_elem_basic', name:'공립초 기본형', annual:1000000, years:6, label:'연 100만원(추정)', color:'mint', desc:'학교비는 매우 낮고, 최소한의 돌봄·체험·준비물 수준만 반영', source:['karic','moe_hs'] },
-        { id:'public_elem_plus', name:'공립초 + 평균 사교육', annual:5196000, years:6, label:'연 519.6만원', color:'blue', desc:'초등학생 월평균 사교육비 43.3만원 × 12개월', source:['private_ed'] },
-        { id:'private_elem', name:'사립초', annual:14000000, years:6, label:'연 1,400만원', color:'orange', desc:'사립초 학비 기사 + 부대비용 일부 반영한 대표값', source:['private_elem'] },
-        { id:'intl_elem', name:'국제/외국인학교', annual:32000000, years:6, label:'연 3,200만원', color:'pink', desc:'SIS/Dalton/SFS 등 대표 사례의 연간 학비 중앙값 수준', source:['sis','dalton','sfs'] },
-        { id:'alt_elem', name:'대안학교', annual:7180000, years:6, label:'연 718만원', color:'violet', desc:'대안학교 평균 학비 기사 기준', source:['alt_school'] }
-      ],
-      middle: [
-        { id:'public_mid_basic', name:'공립중 기본형', annual:1200000, years:3, label:'연 120만원(추정)', color:'mint', desc:'의무교육 구간, 최소 부대비 중심 추정', source:['karic'] },
-        { id:'public_mid_plus', name:'공립중 + 평균 사교육', annual:5532000, years:3, label:'연 553.2만원', color:'blue', desc:'중학생 월평균 사교육비 46.1만원 × 12개월', source:['private_ed'] },
-        { id:'private_mid', name:'사립중', annual:8000000, years:3, label:'연 800만원(대표값)', color:'orange', desc:'학교별 차이가 커 대표 추정치 사용', source:['private_ed'] },
-        { id:'intl_mid', name:'국제/외국인학교', annual:34000000, years:3, label:'연 3,400만원', color:'pink', desc:'국제학교·외국인학교 중등 구간 대표값', source:['sis','dalton','sfs'] },
-        { id:'alt_mid', name:'대안학교', annual:7180000, years:3, label:'연 718만원', color:'violet', desc:'대안학교 평균 기사값 기반', source:['alt_school'] }
-      ],
-      high: [
-        { id:'public_high_basic', name:'일반고 기본형', annual:1500000, years:3, label:'연 150만원(추정)', color:'mint', desc:'고교 무상교육 전제, 최소 부대비 중심 추정', source:['moe_hs'] },
-        { id:'public_high_plus', name:'일반고 + 평균 사교육', annual:5988000, years:3, label:'연 598.8만원', color:'blue', desc:'고등학생 월평균 사교육비 49.9만원 × 12개월', source:['private_ed'] },
-        { id:'special_high', name:'자사고/특목고', annual:12000000, years:3, label:'연 1,200만원(대표값)', color:'orange', desc:'학교별 납입금·기숙사·입시비 편차 큼', source:['moe_hs'] },
-        { id:'intl_high', name:'국제/외국인학교', annual:36000000, years:3, label:'연 3,600만원', color:'pink', desc:'국제학교·외국인학교 고등 구간 대표값', source:['sis','sfs'] },
-        { id:'alt_high', name:'대안학교', annual:8440000, years:3, label:'연 844만원', color:'violet', desc:'통합형 대안학교 평균 기사값 중심', source:['alt_school'] }
-      ],
-      university: [
-        { id:'domestic_public', name:'국내 국공립대', annual:4240000, years:4, label:'연 424만원', color:'mint', desc:'국공립대 대표 평균값', source:['academyinfo','academyinfo_mobile'] },
-        { id:'domestic_private', name:'국내 사립대', annual:8000000, years:4, label:'연 800만원', color:'blue', desc:'4년제 평균 710.65만원과 사립대 상단 체감 반영 대표값', source:['academyinfo'] },
-        { id:'us', name:'해외대학 - 미국', annual:70000000, years:4, label:'연 7,000만원', color:'pink', desc:'학비+생활비 포함 대표 추정 범위의 중앙값', source:['academyinfo_mobile'] },
-        { id:'uk', name:'해외대학 - 영국', annual:55000000, years:3, label:'연 5,500만원', color:'orange', desc:'학비+생활비 포함 대표 추정 범위의 중앙값', source:['academyinfo_mobile'] },
-        { id:'global_other', name:'해외대학 - 캐나다/호주/싱가포르 등', annual:50000000, years:4, label:'연 5,000만원', color:'violet', desc:'학비+생활비 포함 대표 추정 범위', source:['academyinfo_mobile'] },
-        { id:'eu_budget', name:'해외대학 - 독일/네덜란드 등 저비용 EU', annual:25000000, years:3, label:'연 2,500만원', color:'sky', desc:'학비는 낮고 생활비 비중이 큰 대표 추정 루트', source:['academyinfo_mobile'] }
-      ]
-    };
+    <!-- ════════════ 유치원 탭 ════════════ -->
+    <div class="tab-panel active" id="tab-kindergarten">
+      <div class="panel-hero mint">
+        <div class="panel-hero-icon">🌱</div>
+        <div class="panel-hero-text">
+          <h2>유치원 · 유아기 (만 3~5세)</h2>
+          <div class="meta">3년 과정 · 의무교육 아님 · 정부 보육료 지원 있음</div>
+          <p>유아기는 공립유치원·사립유치원·영어유치원·대안형 유아교육으로 크게 나뉩니다.
+             정부 지원이 확대되며 공립·사립의 실부담은 낮아지는 추세지만,
+             영어유치원(영유)은 사실상 고강도 사교육 루트에 가까워 연 1,500만~2,000만 원 이상이 드는 경우도 많습니다.</p>
+        </div>
+      </div>
 
-    const stageMeta = {
-      kindergarten: { name:'유치원', start:3, end:5 },
-      elementary: { name:'초등학교', start:6, end:11 },
-      middle: { name:'중학교', start:12, end:14 },
-      high: { name:'고등학교', start:15, end:17 },
-      university: { name:'대학교', start:18, end:21 }
-    };
-
-    const selectIds = {
-      kindergarten:'kindergartenRoute',
-      elementary:'elementaryRoute',
-      middle:'middleRoute',
-      high:'highRoute',
-      university:'universityRoute'
-    };
-
-    function formatWon(n){
-      if (n >= 100000000) return (n/100000000).toFixed(2).replace(/\.00$/,'') + '억 원';
-      if (n >= 10000) return Math.round(n/10000).toLocaleString('ko-KR') + '만 원';
-      return n.toLocaleString('ko-KR') + '원';
-    }
-
-    function yearsRemaining(age, stage, route) {
-      if (stage === 'kindergarten') {
-        if (age < 3) return 3;
-        if (age > 5) return 0;
-        return 6 - age;
-      }
-      if (stage === 'elementary') {
-        if (age < 6) return 6;
-        if (age > 11) return 0;
-        return 12 - age;
-      }
-      if (stage === 'middle') {
-        if (age < 12) return 3;
-        if (age > 14) return 0;
-        return 15 - age;
-      }
-      if (stage === 'high') {
-        if (age < 15) return 3;
-        if (age > 17) return 0;
-        return 18 - age;
-      }
-      if (stage === 'university') {
-        const total = route?.years || 4;
-        if (age < 18) return total;
-        const passed = age - 18;
-        return Math.max(0, total - passed);
-      }
-      return 0;
-    }
-
-    function optionHTML(item){
-      return `<option value="${item.id}">${item.name} · ${item.label}</option>`;
-    }
-
-    function populateSelects(){
-      Object.entries(selectIds).forEach(([stage, id]) => {
-        const el = document.getElementById(id);
-        el.innerHTML = stageData[stage].map(optionHTML).join('');
-      });
-      document.getElementById('kindergartenRoute').value = 'private_k';
-      document.getElementById('elementaryRoute').value = 'public_elem_plus';
-      document.getElementById('middleRoute').value = 'public_mid_plus';
-      document.getElementById('highRoute').value = 'public_high_plus';
-      document.getElementById('universityRoute').value = 'domestic_private';
-    }
-
-    function sourceLinks(sourceIds){
-      return sourceIds.map(id => `<a href="${sources[id].url}" target="_blank" rel="noopener">${sources[id].title}</a>`).join('<br>');
-    }
-
-    function renderStage(stage, cardContainerId, tableBodyId){
-      const cards = document.getElementById(cardContainerId);
-      const tbody = document.getElementById(tableBodyId);
-      cards.innerHTML = stageData[stage].map(item => `
-        <div class="cost-card">
-          <span class="badge b-${item.color}">${stageMeta[stage].name}</span>
-          <h3>${item.name}</h3>
-          <div class="price ${item.color === 'orange' ? 'orange' : item.color === 'pink' ? 'pink' : item.color === 'mint' ? 'mint' : ''}">${item.label}</div>
+      <div class="section-title">루트별 상세 비교</div>
+      <div class="route-grid">
+        <div class="route-card">
+          <span class="badge b-mint">공립유치원</span>
+          <h3>공립유치원</h3>
+          <div class="cost-tag tag-mint">연 약 24만 원</div>
           <ul>
-            <li>${item.desc}</li>
-            <li>기본 재학연수: ${item.years}년</li>
-            <li>출처는 아래 표와 하단 출처 섹션에 연결</li>
+            <li>교육부·교육청 산하 공립 유치원</li>
+            <li>정부 지원 후 학부모 실부담 월 2만 원 수준</li>
+            <li>교육과정: 누리과정 100% 준수</li>
+            <li>운영 시간: 오전 9시~오후 2시 기본, 방과후 과정 운영</li>
+            <li>추첨제 입학 → 대기 가능성 있음</li>
+          </ul>
+          <div class="tip">부모 맞벌이라면 방과후 과정(월 5~8만 원 추가) 신청 필수</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-blue">사립유치원</span>
+          <h3>사립유치원</h3>
+          <div class="cost-tag tag-blue">연 약 132만 원</div>
+          <ul>
+            <li>법인·개인 운영 사립 유치원</li>
+            <li>정부 지원 후 학부모 부담 월 11만 원 수준</li>
+            <li>누리과정 기반 + 원별 특성화 프로그램</li>
+            <li>영어·체육·음악 등 특성화 수업 포함 원이 많음</li>
+            <li>하원 시간이 공립보다 유연한 편</li>
+          </ul>
+          <div class="tip">특성화 비용은 별도 청구 여부 확인 필요</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-orange">영어유치원 (영유)</span>
+          <h3>영어유치원</h3>
+          <div class="cost-tag tag-orange">연 약 1,740만 원</div>
+          <ul>
+            <li>정식 유치원이 아닌 학원(사설 영어학원) 형태</li>
+            <li>하루 4~6시간 영어 몰입 교육</li>
+            <li>원어민 교사 비율 높음</li>
+            <li>월 평균 130만~155만 원 수준 (서울 기준)</li>
+            <li>파닉스·사이트워드·영어 글쓰기 체계적으로 진행</li>
+          </ul>
+          <div class="tip">초등 영어 레벨 선행에 유리하나 한국어 발달 균형 중요</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-violet">대안형 유아교육</span>
+          <h3>대안형 유아교육</h3>
+          <div class="cost-tag tag-violet">연 약 600만 원 (추정)</div>
+          <ul>
+            <li>숲 유치원, 생태·놀이 중심 교육기관</li>
+            <li>정형화된 교육과정보다 자율·창의 중시</li>
+            <li>비인가 시설도 많아 지원금 대상 제외 가능</li>
+            <li>소규모 운영 → 아이당 밀착 관리</li>
+            <li>지역·기관별 비용 편차 매우 큼</li>
+          </ul>
+          <div class="tip">비인가 시설은 정부 지원이 적용 안 될 수 있으니 반드시 확인</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-pink">국제학교 유아부</span>
+          <h3>국제학교 유아부</h3>
+          <div class="cost-tag tag-pink">연 2,500만~4,000만 원</div>
+          <ul>
+            <li>외국인학교 또는 국제학교의 Pre-K / Kindergarten 과정</li>
+            <li>100% 영어 수업, IB PYP 또는 자체 커리큘럼</li>
+            <li>국내 외국인 또는 일정 자격 보유자 입학 가능</li>
+            <li>초등·중등과 연계 입학 유리</li>
+            <li>비용에 Activity Fee·버스비 별도 추가</li>
+          </ul>
+          <div class="tip">입학 자격 요건(외국인 여부, 해외 거주 기간 등) 반드시 확인</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-sky">어린이집 (보육)</span>
+          <h3>어린이집 (만 0~5세)</h3>
+          <div class="cost-tag tag-sky">연 24만~240만 원</div>
+          <ul>
+            <li>복지부 관할 보육 시설 (교육부 유치원과 다름)</li>
+            <li>국공립 > 직장 > 민간 > 가정 어린이집 순 비용</li>
+            <li>보육료 바우처(아이행복카드) 지원 적용</li>
+            <li>만 5세는 어린이집도 누리과정 동일 적용</li>
+            <li>0~2세 영아는 어린이집이 사실상 유일한 선택지</li>
+          </ul>
+          <div class="tip">국공립 어린이집 대기 기간이 길 수 있으니 출생 직후 신청 권장</div>
+        </div>
+      </div>
+
+      <div class="section-title">단계별 발달 포인트와 부모 체크리스트</div>
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>만 3세 (유치원 첫 해)</h3>
+          <ul class="checklist">
+            <li><span class="ck">🗣️</span> 언어 폭발기 — 하루 3~5개 새 단어 습득 정상</li>
+            <li><span class="ck">🎨</span> 소근육 발달 → 색칠·가위질 놀이 권장</li>
+            <li><span class="ck">👭</span> 또래 관계 시작 — 갈등 해결 언어 가르치기</li>
+            <li><span class="ck">📖</span> 그림책 읽기 하루 20~30분 꾸준히</li>
+            <li><span class="ck">😴</span> 낮잠 필요한 시기, 수면 루틴 확립 중요</li>
           </ul>
         </div>
-      `).join('');
-
-      tbody.innerHTML = stageData[stage].map(item => `
-        <tr>
-          <td><strong>${item.name}</strong></td>
-          <td>${item.label}</td>
-          <td>${item.desc}</td>
-          <td>${sourceLinks(item.source)}</td>
-        </tr>
-      `).join('');
-    }
-
-    function renderSources(){
-      const wrap = document.getElementById('sourceCards');
-      wrap.innerHTML = Object.values(sources).map(s => `
-        <div class="source-card">
-          <h4><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></h4>
-          <p>${s.desc}</p>
+        <div class="info-card">
+          <h3>만 4~5세 (유치원 중·후반)</h3>
+          <ul class="checklist">
+            <li><span class="ck">🔢</span> 수 개념 기초 — 10 이하 덧셈 준비 가능</li>
+            <li><span class="ck">✏️</span> 자기 이름 쓰기, 자음·모음 인식 시작</li>
+            <li><span class="ck">🎭</span> 역할놀이 통해 사회성·공감 능력 발달</li>
+            <li><span class="ck">🧩</span> 집중력 15~20분 수준 → 짧은 과제 중심</li>
+            <li><span class="ck">🌐</span> 영어 노출은 놀이 형태가 효과적 (강압 금물)</li>
+          </ul>
         </div>
-      `).join('');
-    }
+      </div>
 
-    function calc(){
-      const age = Math.max(0, Number(document.getElementById('age').value || 0));
-      const picks = {};
-      Object.entries(selectIds).forEach(([stage, id]) => {
-        picks[stage] = stageData[stage].find(x => x.id === document.getElementById(id).value);
-      });
+      <div class="section-title">영어유치원 vs 일반유치원 + 사교육 비교</div>
+      <div class="tip-box blue">
+        <span class="tip-icon">💡</span>
+        <div>영어유치원의 가장 큰 장점은 <strong>영어 환경 노출 시간</strong>이지만, 연 1,700만 원 비용 대비 일반유치원 + 방문영어 + 영어학원(주 2회) 조합으로도 유사한 효과를 낼 수 있다는 연구도 있습니다. 중요한 건 <strong>일관성 있는 영어 노출</strong>입니다.</div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>영어 노출 시간</th><th>연간 비용</th><th>한국어 발달</th><th>사회성</th></tr></thead>
+          <tbody>
+            <tr><td><strong>영어유치원</strong></td><td>하루 4~6시간 영어</td><td>약 1,500~2,000만 원</td><td>관리 필요</td><td>또래 영어 환경</td></tr>
+            <tr><td><strong>일반유치원 + 영어학원</strong></td><td>주 4~6시간 영어</td><td>약 300~600만 원</td><td>자연스러운 발달</td><td>다양한 또래</td></tr>
+            <tr><td><strong>공립유치원 + 방문영어</strong></td><td>주 2~4시간 영어</td><td>약 80~200만 원</td><td>풍부한 환경</td><td>지역 또래</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-      let total = 0;
-      let totalYears = 0;
-      let maxStage = { name:'-', amount:0 };
-      const breakdown = [];
+      <div class="section-title">정부 지원 요약</div>
+      <div class="note">
+        <strong>2025~2026년 기준 정부 보육·교육 지원</strong>
+        <ul>
+          <li>만 0~5세 어린이집: 보육료 바우처 전액~일부 지원</li>
+          <li>만 3~5세 유치원: 누리과정 교육비 월 28만 원 지원</li>
+          <li>사립유치원 추가 지원: 월 11만 원 (2025년 기준)</li>
+          <li>공립유치원 추가 지원: 월 2만 원</li>
+          <li>2026년부터 4~5세 무상교육·보육 추가 확대 예정</li>
+        </ul>
+      </div>
+    </div>
 
-      Object.entries(picks).forEach(([stage, item]) => {
-        const years = yearsRemaining(age, stage, item);
-        const cost = years * item.annual;
-        total += cost;
-        totalYears += years;
-        if (cost > maxStage.amount) maxStage = { name: `${stageMeta[stage].name} · ${item.name}`, amount: cost };
-        breakdown.push({
-          stage: stageMeta[stage].name,
-          route: item.name,
-          years,
-          annual: item.annual,
-          cost
-        });
-      });
-
-      document.getElementById('totalCost').textContent = formatWon(total);
-      document.getElementById('yearsLeft').textContent = totalYears + '년';
-      document.getElementById('avgPerYear').textContent = totalYears ? formatWon(total / totalYears) : '-';
-      document.getElementById('maxStage').textContent = maxStage.name;
-      document.getElementById('stageBreakdown').innerHTML = breakdown.map(b => `
-        <div class="stage-item">
-          <div>
-            <strong>${b.stage} · ${b.route}</strong>
-            <span>남은 기간 ${b.years}년 · 연 ${formatWon(b.annual)}</span>
-          </div>
-          <div><strong>${formatWon(b.cost)}</strong></div>
+    <!-- ════════════ 초등학교 탭 ════════════ -->
+    <div class="tab-panel" id="tab-elementary">
+      <div class="panel-hero blue">
+        <div class="panel-hero-icon">📚</div>
+        <div class="panel-hero-text">
+          <h2>초등학교 (만 6~11세, 6년)</h2>
+          <div class="meta">6년 과정 · 의무교육 · 무상교육</div>
+          <p>초등학교는 공립초가 압도적 표준 경로입니다. 하지만 실제 가계 부담은 학비보다
+             <strong>사교육비</strong>에서 크게 갈립니다. 사립초·국제학교·대안학교로 진학하는 경우
+             연 800만~3,200만 원까지 차이가 납니다. 이 시기는 기초 학습 습관과
+             영어 기반을 어떻게 잡느냐가 이후 중·고등 루트에 큰 영향을 줍니다.</p>
         </div>
-      `).join('');
-    }
+      </div>
 
-    function syncTargetToUniversity(){
-      const target = document.getElementById('target').value;
-      const map = {
-        domestic_private:'domestic_private',
-        us:'us',
-        uk:'uk',
-        global_other:'global_other',
-        eu_budget:'eu_budget'
-      };
-      document.getElementById('universityRoute').value = map[target];
-    }
+      <div class="section-title">루트별 상세 비교</div>
+      <div class="route-grid">
+        <div class="route-card">
+          <span class="badge b-mint">공립초 기본형</span>
+          <h3>공립초 기본형</h3>
+          <div class="cost-tag tag-mint">연 약 100만 원</div>
+          <ul>
+            <li>교육청 운영 공립 초등학교</li>
+            <li>국가교육과정 100% 준수</li>
+            <li>방과후학교 운영 (과목당 월 1~4만 원)</li>
+            <li>돌봄교실 운영 (맞벌이 우선)</li>
+            <li>급식비 지원 (소득 수준별 차등)</li>
+          </ul>
+          <div class="tip">학교 알리미(schoolinfo.go.kr)에서 학교별 특색사업 미리 확인 가능</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-blue">공립초 + 평균 사교육</span>
+          <h3>공립초 + 평균 사교육</h3>
+          <div class="cost-tag tag-blue">연 약 520만 원</div>
+          <ul>
+            <li>초등학생 월평균 사교육비 43.3만 원 (2025년 통계)</li>
+            <li>수학·영어 학원이 비용 절반 이상 차지</li>
+            <li>강남·목동·분당 등 교육특구는 2배 이상</li>
+            <li>피아노·태권도 등 예체능 포함시 추가</li>
+            <li>고학년으로 갈수록 학원비 급증 경향</li>
+          </ul>
+          <div class="tip">사교육비는 지역별 편차가 크므로 거주 지역 현황 파악 필수</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-orange">사립초</span>
+          <h3>사립초</h3>
+          <div class="cost-tag tag-orange">연 약 1,400만 원</div>
+          <ul>
+            <li>법인 운영 사립 초등학교 (전국 약 78개)</li>
+            <li>소규모 학급, 특성화 교육과정</li>
+            <li>영어·예술·스포츠 강화 커리큘럼</li>
+            <li>학생 수 제한 → 입학 경쟁률 높음</li>
+            <li>중학교 진학 시 내신 관리 용이</li>
+          </ul>
+          <div class="tip">대표 학교: 계성초, 서울사대부초, 이화여대부초 등</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-pink">국제/외국인학교</span>
+          <h3>국제/외국인학교</h3>
+          <div class="cost-tag tag-pink">연 약 3,200만 원</div>
+          <ul>
+            <li>100% 영어 수업, IB PYP / 미국·영국 커리큘럼</li>
+            <li>외국 국적 또는 일정 해외 거주 이력 필요</li>
+            <li>국내 정규 초등 이수로 인정 안 될 수 있음</li>
+            <li>대표: SIS, 노스런던컬리지에잇, 채드윅 등</li>
+            <li>Activity Fee·교복·버스 별도 추가</li>
+          </ul>
+          <div class="tip">해외대 진학 목표라면 IB PYP → MYP → DP 연계 루트 고려</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-violet">대안학교</span>
+          <h3>대안학교</h3>
+          <div class="cost-tag tag-violet">연 약 718만 원</div>
+          <ul>
+            <li>인가·비인가 대안학교로 구분</li>
+            <li>프로젝트 학습, 자연·생태 중심 교육</li>
+            <li>인가 대안학교는 학력 인정, 비인가는 검정고시 필요</li>
+            <li>학교마다 철학 차이 큼 — 직접 방문 필수</li>
+            <li>소규모로 교사-학생 밀착 관계</li>
+          </ul>
+          <div class="tip">비인가 대안학교 졸업 시 일반 중학교 진학에 서류 절차 추가</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-sky">해외조기유학</span>
+          <h3>해외 조기유학</h3>
+          <div class="cost-tag tag-sky">연 3,000만~8,000만 원</div>
+          <ul>
+            <li>미국·캐나다·영국·뉴질랜드 등 현지 학교 진학</li>
+            <li>부모 동반(기러기) vs. 유학원 홈스테이 방식</li>
+            <li>영어 완전 몰입 → 귀국 후 영어 수준 압도적</li>
+            <li>국내 재입학 시 학년 배정 복잡할 수 있음</li>
+            <li>부모 분리 생활로 가정 비용 2배 발생 가능</li>
+          </ul>
+          <div class="tip">5~6학년 이후 유학이 언어 적응과 학업 효율 면에서 유리한 편</div>
+        </div>
+      </div>
 
-    function resetDefaults(){
-      document.getElementById('age').value = 5;
-      document.getElementById('target').value = 'domestic_private';
-      document.getElementById('kindergartenRoute').value = 'private_k';
-      document.getElementById('elementaryRoute').value = 'public_elem_plus';
-      document.getElementById('middleRoute').value = 'public_mid_plus';
-      document.getElementById('highRoute').value = 'public_high_plus';
-      document.getElementById('universityRoute').value = 'domestic_private';
-      calc();
-    }
+      <div class="section-title">학년별 학습 로드맵</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">1~2학년 (만 6~7세)</div>
+          <div class="tl-body">한글 완성, 받아쓰기 기초, 수 개념(100 이하), 친구 관계·생활습관 형성. 영어는 파닉스·알파벳 수준으로 충분.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">3~4학년 (만 8~9세)</div>
+          <div class="tl-body">곱셈·나눗셈·분수 기초 학습. 영어 교과 시작(주 3시간). 사회·과학 교과 등장 → 독해력이 성적 좌우. 독서 습관이 핵심.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">5~6학년 (만 10~11세)</div>
+          <div class="tl-body">수학 분수·소수·비율. 영어 문장 독해·쓰기 본격화. 중학 수학·영어 선행 여부 결정 시기. 자기주도학습 습관 정착 목표.</div>
+        </div>
+      </div>
 
-    populateSelects();
-    renderStage('kindergarten','kindergartenCards','kindergartenTable');
-    renderStage('elementary','elementaryCards','elementaryTable');
-    renderStage('middle','middleCards','middleTable');
-    renderStage('high','highCards','highTable');
-    renderStage('university','universityCards','universityTable');
-    renderSources();
+      <div class="section-title">사교육 과목별 현황 (2025년)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>과목</th><th>참여율</th><th>월 평균 비용</th><th>핵심 포인트</th></tr></thead>
+          <tbody>
+            <tr><td><strong>영어</strong></td><td>~60%</td><td>12~20만 원</td><td>파닉스 → 리딩 → 문법 순서로 체계화</td></tr>
+            <tr><td><strong>수학</strong></td><td>~70%</td><td>10~18만 원</td><td>선행 1~2학년 수준이 일반적, 고학년은 2~3년 선행도</td></tr>
+            <tr><td><strong>국어·독서</strong></td><td>~25%</td><td>8~14만 원</td><td>논술·독서 통합형 학원 증가 추세</td></tr>
+            <tr><td><strong>예체능</strong></td><td>~50%</td><td>5~12만 원</td><td>피아노·태권도·수영이 3대 필수 취미</td></tr>
+            <tr><td><strong>코딩</strong></td><td>~15%</td><td>8~16만 원</td><td>2025 개정 교육과정에서 SW 교육 강화</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tip-box yellow">
+        <span class="tip-icon">⚠️</span>
+        <div><strong>사교육 과부하 주의:</strong> 초등 고학년에서 주 5일 이상 학원 다니는 경우, 수면·여가 시간 부족으로 오히려 학습 효율 저하가 나타날 수 있습니다. 아이의 주도성과 자기조절력이 더 중요한 시기입니다.</div>
+      </div>
+    </div>
+
+    <!-- ════════════ 중학교 탭 ════════════ -->
+    <div class="tab-panel" id="tab-middle">
+      <div class="panel-hero violet">
+        <div class="panel-hero-icon">📐</div>
+        <div class="panel-hero-text">
+          <h2>중학교 (만 12~14세, 3년)</h2>
+          <div class="meta">3년 과정 · 의무교육 · 무상교육</div>
+          <p>중학교는 의무교육이라 학교 납입금 자체는 낮지만, 고등학교 입시 방향에 따라
+             학원비·선행학습·영어 유지비 차이가 크게 벌어집니다.
+             이 시기에 <strong>고교 트랙 선택</strong>(일반고, 특목고, 자사고, 국제학교, 해외 유학)을
+             사실상 결정하게 됩니다.</p>
+        </div>
+      </div>
+
+      <div class="section-title">루트별 상세 비교</div>
+      <div class="route-grid">
+        <div class="route-card">
+          <span class="badge b-mint">공립중 기본형</span>
+          <h3>공립중 기본형</h3>
+          <div class="cost-tag tag-mint">연 약 120만 원</div>
+          <ul>
+            <li>교육청 운영 공립 중학교</li>
+            <li>교복·급식 포함 최소 부대비만 발생</li>
+            <li>자유학기제·자유학년제 운영</li>
+            <li>내신 절대평가 (A~E) 적용</li>
+            <li>방과후 보충·클럽활동 무료~저렴</li>
+          </ul>
+          <div class="tip">자유학기제 기간에 독서·탐구활동으로 생기부 기초 쌓기 좋음</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-blue">공립중 + 평균 사교육</span>
+          <h3>공립중 + 평균 사교육</h3>
+          <div class="cost-tag tag-blue">연 약 553만 원</div>
+          <ul>
+            <li>중학생 월평균 사교육비 46.1만 원 (2025년)</li>
+            <li>수학·영어 집중 투자 구간</li>
+            <li>고등 수학 선행(2~3년) 일반화된 지역 있음</li>
+            <li>대치동·목동은 월 100만 원 이상도 흔함</li>
+            <li>내신 + 수능 준비 병행 시작</li>
+          </ul>
+          <div class="tip">중3 2학기부터 고교 선택 전략과 맞물려 학원 구성 재편 필요</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-orange">사립중</span>
+          <h3>사립중</h3>
+          <div class="cost-tag tag-orange">연 약 800만 원</div>
+          <ul>
+            <li>법인 운영 사립 중학교</li>
+            <li>내신 절대평가이나 학교별 수준 차이 있음</li>
+            <li>소규모 학급, 특성화 교육</li>
+            <li>연계 고등학교가 있는 경우 진학 유리</li>
+            <li>대표: 이화여중, 대원중, 한영외고부중 등</li>
+          </ul>
+          <div class="tip">연계 고교 입시 정보를 미리 확인해 진학 전략 수립</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-pink">국제/외국인학교</span>
+          <h3>국제/외국인학교</h3>
+          <div class="cost-tag tag-pink">연 약 3,400만 원</div>
+          <ul>
+            <li>IB MYP 또는 미국·영국 커리큘럼</li>
+            <li>국제 교육 경험 + 영어 완성</li>
+            <li>해외대 지원 포트폴리오 구축 시작</li>
+            <li>국내 고교 내신 인정 안 됨 → 진로 전환 어려움</li>
+            <li>Activity 비용 별도 청구 다수</li>
+          </ul>
+          <div class="tip">IB MYP는 DP(고등)와 연계되어 해외대학 진학 시 유리</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-violet">대안학교</span>
+          <h3>대안학교</h3>
+          <div class="cost-tag tag-violet">연 약 718만 원</div>
+          <ul>
+            <li>인가 대안학교: 학력 인정, 일반고 진학 가능</li>
+            <li>비인가: 졸업 후 검정고시로 학력 인정</li>
+            <li>진로·직업·예술·자연 중심 교육</li>
+            <li>소규모 공동체 문화 강점</li>
+            <li>학교마다 특색 확인 필수</li>
+          </ul>
+          <div class="tip">인가 여부에 따라 일반고 진학 경로가 달라지므로 반드시 확인</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-sky">해외유학 (중학)</span>
+          <h3>해외유학 (중학)</h3>
+          <div class="cost-tag tag-sky">연 4,000만~8,000만 원</div>
+          <ul>
+            <li>미국·캐나다 공립 고교 준비를 위한 중학 유학</li>
+            <li>GPA 관리 + 과외활동(EC) 구축 시작</li>
+            <li>기숙학교(Boarding School) vs 홈스테이</li>
+            <li>영어 에세이·인터뷰 능력 집중 개발</li>
+            <li>비용에 기숙사비·항공·보험 포함 시 상승</li>
+          </ul>
+          <div class="tip">미국 사립 기숙 중학교(Prep School)는 연 $50,000~$70,000 수준</div>
+        </div>
+      </div>
+
+      <div class="section-title">고교 입시 루트 선택 가이드 (중3 기준)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>목표 고교 유형</th><th>중학교 필수 준비 사항</th><th>사교육 포인트</th><th>비용 수준</th></tr></thead>
+          <tbody>
+            <tr><td><strong>일반고 (수능 루트)</strong></td><td>내신 관리, 기초 수학 선행</td><td>수학·영어 학원</td><td>월 40~60만 원</td></tr>
+            <tr><td><strong>특목고 (영재·과학·외고)</strong></td><td>영재교육원, 경시대회, 영어 내신 최상위</td><td>수학 심화 + 영어 회화/문법</td><td>월 80~150만 원</td></tr>
+            <tr><td><strong>자사고</strong></td><td>내신 상위 20%, 자기소개서, 면접 준비</td><td>논술·면접 + 과목별 학원</td><td>월 70~120만 원</td></tr>
+            <tr><td><strong>국제학교·외국인학교</strong></td><td>영어 공인성적(TOEFL/SSAT), 추천서</td><td>영어 에세이·인터뷰 전문 과외</td><td>월 100~200만 원</td></tr>
+            <tr><td><strong>해외 고교 유학</strong></td><td>SSAT/ISEE 준비, GPA, 과외활동 포트폴리오</td><td>유학 컨설팅 + 영어 전문 과외</td><td>월 150만 원~</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">자유학기제 활용 포인트</div>
+      <div class="grid-2">
+        <div class="tip-box green">
+          <span class="tip-icon">✅</span>
+          <div><strong>자유학기제 기간(중1 또는 중2 1학기) 추천 활동:</strong> 독서·토론 클럽, 코딩·메이커 활동, 봉사활동 기록 시작, 진로 탐색 체험, 외국어 회화 강화</div>
+        </div>
+        <div class="tip-box yellow">
+          <span class="tip-icon">📝</span>
+          <div><strong>생기부(학생생활기록부) 관리 시작:</strong> 중학교 생기부는 고교 입시에 직접 활용됩니다. 자유학기제 활동, 독서 기록, 수상 내역을 꼼꼼히 챙겨두세요.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════ 고등학교 탭 ════════════ -->
+    <div class="tab-panel" id="tab-high">
+      <div class="panel-hero orange">
+        <div class="panel-hero-icon">🎓</div>
+        <div class="panel-hero-text">
+          <h2>고등학교 (만 15~17세, 3년)</h2>
+          <div class="meta">3년 과정 · 무상교육 (입학금·수업료·운영지원비·교과서비 전액)</div>
+          <p>고교는 무상교육이지만, <strong>입시 트랙과 대학 목표</strong>에 따라 체감 비용이
+             완전히 달라집니다. 일반고 기본형은 연 150만 원이지만, 특목·자사고나 국제학교는
+             연 1,200만~3,600만 원까지 올라갑니다.
+             이 시기는 수능·내신·대입 전형, 또는 해외 대학 지원 전략을 최종 결정하는 시기입니다.</p>
+        </div>
+      </div>
+
+      <div class="section-title">루트별 상세 비교</div>
+      <div class="route-grid">
+        <div class="route-card">
+          <span class="badge b-mint">일반고 기본형</span>
+          <h3>일반고 기본형</h3>
+          <div class="cost-tag tag-mint">연 약 150만 원</div>
+          <ul>
+            <li>무상교육 전면 적용 (2019년~)</li>
+            <li>최소 교복·체험활동·수학여행 비용만 발생</li>
+            <li>내신 9등급제 (상대평가)</li>
+            <li>수능 준비 기본 트랙</li>
+            <li>학교별 수준 편차 큼 → 거주지 학교 미리 확인</li>
+          </ul>
+          <div class="tip">학교알리미에서 대학 진학 실적 확인 후 이사·전입 결정 가능</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-blue">일반고 + 평균 사교육</span>
+          <h3>일반고 + 사교육</h3>
+          <div class="cost-tag tag-blue">연 약 599만 원</div>
+          <ul>
+            <li>고등학생 월평균 사교육비 49.9만 원 (2025년)</li>
+            <li>수학·영어가 사교육비 70% 이상 차지</li>
+            <li>SKY 목표 학생은 월 100만 원 이상 흔함</li>
+            <li>수시·정시 전략에 따라 구성 달라짐</li>
+            <li>논술·면접 준비 추가 비용</li>
+          </ul>
+          <div class="tip">수시(내신+생기부) vs 정시(수능) 어느 쪽에 집중할지 고1 때 결정</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-orange">자사고 / 특목고</span>
+          <h3>자사고 · 특목고</h3>
+          <div class="cost-tag tag-orange">연 약 1,200만 원</div>
+          <ul>
+            <li>자사고: 전국단위(하나고·민족사관고 등), 광역단위</li>
+            <li>특목고: 외국어고, 과학고, 국제고, 예술고, 체육고</li>
+            <li>기숙사비 포함 시 연 1,500만~2,500만 원</li>
+            <li>수시 경쟁력 강화 목적 많음</li>
+            <li>내신은 상대적으로 받기 어려운 편</li>
+          </ul>
+          <div class="tip">자사고 내신 불리함을 감수할 만큼 비교과·환경이 월등한지 따져야</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-pink">국제/외국인학교</span>
+          <h3>국제/외국인학교</h3>
+          <div class="cost-tag tag-pink">연 약 3,600만 원</div>
+          <ul>
+            <li>IB DP (디플로마 프로그램) 또는 AP 과정</li>
+            <li>SAT/ACT, TOEFL, AP 시험 준비</li>
+            <li>해외 대학 지원 에세이·추천서 관리</li>
+            <li>미국·영국 명문대 합격률 상대적으로 높음</li>
+            <li>국내 대학 내신 인정 안 됨</li>
+          </ul>
+          <div class="tip">IB DP 점수 45점 만점 중 38점 이상이면 세계 최상위권 대학 지원 가능</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-violet">대안학교</span>
+          <h3>대안학교</h3>
+          <div class="cost-tag tag-violet">연 약 844만 원</div>
+          <ul>
+            <li>통합형 대안학교 평균 기사값 기준</li>
+            <li>인가 여부에 따라 수능 응시 자격 다름</li>
+            <li>예술·진로·공동체 중심 교육</li>
+            <li>졸업 후 검정고시 → 수능 응시 경로 가능</li>
+            <li>학교마다 특색·비용 편차 큼</li>
+          </ul>
+          <div class="tip">인가 대안고는 수능 응시 가능, 비인가는 검정고시 후 응시</div>
+        </div>
+        <div class="route-card">
+          <span class="badge b-sky">해외 고교 유학</span>
+          <h3>해외 고교 유학</h3>
+          <div class="cost-tag tag-sky">연 5,000만~1억 원</div>
+          <ul>
+            <li>미국: 사립 기숙학교 $55,000~$75,000/년</li>
+            <li>캐나다·영국·호주: 공립 $15,000~$30,000 + 생활비</li>
+            <li>GPA·SAT·AP·과외활동 종합 관리</li>
+            <li>미국 Common App / 영국 UCAS 지원</li>
+            <li>유학 컨설팅 비용 별도 (수백~수천만 원)</li>
+          </ul>
+          <div class="tip">미국 Top 30 대학 목표라면 고1 여름방학부터 EC 전략 수립 시작</div>
+        </div>
+      </div>
+
+      <div class="section-title">국내 대입 전형 비교 (2025~2026 기준)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>전형</th><th>핵심 평가 요소</th><th>유리한 학생 유형</th><th>사교육 필요 영역</th></tr></thead>
+          <tbody>
+            <tr><td><strong>수시 학생부종합 (학종)</strong></td><td>내신 + 생기부 + 면접</td><td>내신 우수, 비교과 풍부, 글쓰기 강점</td><td>면접·자소서 컨설팅</td></tr>
+            <tr><td><strong>수시 학생부교과 (교과)</strong></td><td>내신 성적 위주</td><td>내신 최상위 (1~2등급)</td><td>내신 관리 학원</td></tr>
+            <tr><td><strong>수시 논술</strong></td><td>논술 시험</td><td>글쓰기·사고력 우수, 내신 3~5등급대</td><td>논술 전문 학원 (월 20~40만)</td></tr>
+            <tr><td><strong>정시 수능</strong></td><td>수능 점수</td><td>내신 불리, 시험형 강점</td><td>수능 전과목 학원</td></tr>
+            <tr><td><strong>해외대학 (미국)</strong></td><td>GPA + SAT/ACT + EC + Essay</td><td>영어 우수, 다방면 활동 이력</td><td>유학 컨설팅 + SAT 학원</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">고3 수험 생활 타임라인</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">3월~5월 (고3 1학기 중간)</div>
+          <div class="tl-body">학교별 내신 1차 고사. 수시 지원 전략 확정. 수능 모의고사(3월, 4월) 성적으로 정시 가능성 타진.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">6월~8월 (수능 D-5개월)</div>
+          <div class="tl-body">6월 수능 모의평가 (수능 출제기관 시행). 학생부 마감. 자소서 초안 작성. 여름방학 집중 수능 준비.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">9월~11월 (수시 원서·수능)</div>
+          <div class="tl-body">9월 수시 원서 접수 (6개 대학 제한). 10월 면접·논술 시험. 11월 수능 시험.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">12월~2월 (최종 합격·등록)</div>
+          <div class="tl-body">수시 최종 합격 발표. 수능 성적 발표. 정시 원서 접수 (3개 대학). 최종 등록.</div>
+        </div>
+      </div>
+
+      <div class="section-title">해외 대학 준비 타임라인 (미국 기준)</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">고1 (9학년)</div>
+          <div class="tl-body">GPA 관리 시작. 과외활동(EC) 1~2개 집중. PSAT 준비. 여름방학 캠프/봉사 활동.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">고2 (10학년)</div>
+          <div class="tl-body">SAT/ACT 첫 응시 (목표 1500+). AP 과목 1~2개 수강. 리더십 역할 확보. 여름 리서치/인턴.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">고3 1학기 (11학년)</div>
+          <div class="tl-body">SAT 재응시 및 확정. AP 3~4개 수강. Common App 에세이 초안 작성. 캠퍼스 방문.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">고3 2학기 ~ 졸업 (12학년)</div>
+          <div class="tl-body">8~11월 원서 제출 (EA/ED/RD). 12~3월 합격 발표. 5월 AP 시험. 5~6월 최종 등록.</div>
+        </div>
+      </div>
+
+      <div class="tip-box blue">
+        <span class="tip-icon">🎯</span>
+        <div><strong>고교 선택의 핵심 원칙:</strong> "좋은 학교"보다 "내 아이에게 맞는 학교"가 중요합니다. 자사고·특목고는 내신 불리를 감수해야 하고, 국제학교는 국내 대학으로의 전환이 매우 어렵습니다. 고1 진학 전에 최소 3년 후 대입 전략을 미리 그려두세요.</div>
+      </div>
+    </div>
+
+  </div><!-- /tab-panels -->
+
+  <!-- ── SOURCES ── -->
+  <section class="section" id="sources">
+    <h2>출처</h2>
+    <p class="lead">공식 자료를 우선 배치하고, 공식 평균이 없는 영역은 대표 기사와 학교 공식 홈페이지를 병기했습니다.</p>
+    <div class="sources" id="sourceCards"></div>
+    <div class="note blue">
+      <ul>
+        <li>공립·사립 유치원 지원, 고교 무상교육, 초중고 사교육비는 공공/정부 자료를 우선 반영했습니다.</li>
+        <li>영유, 사립초, 대안학교, 국제학교·외국인학교는 전국 단일 평균이 없어 대표 공개 사례값을 사용했습니다.</li>
+        <li>해외대학 루트는 국내 공식 단일 평균이 없으므로 일반적인 학비·생활비 범위를 기준으로 한 대표값입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">대한민국 교육 루트 총정리 · 2026년 최신 업데이트</div>
+</div><!-- /wrap -->
+
+<script>
+  // ── 탭 전환 ──
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ── 데이터 ──
+  const sources = {
+    karic:       { title:'KARIC - 한국 교육제도', url:'https://www.karic.kr/com/cmm/EgovContentView.do?menuNo=2110101000', desc:'한국의 학제 구조와 교육 단계 설명' },
+    moe_hs:      { title:'교육부 - 고등학교 무상교육', url:'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=295&boardSeq=101219&lev=0&m=020401&opType=N&page=1&s=moe&searchType=null&statusYN=W', desc:'고교 무상교육 시행 항목' },
+    private_ed:  { title:'국가통계/교육부 - 2025 초중고 사교육비 조사', url:'https://mods.go.kr/board.es?act=view&bid=245&bodo_b_type=all&keyField=T&keyWord=&list_no=443953&mid=a10301010000&nPage=1', desc:'초등 43.3만, 중등 46.1만, 고등 49.9만(월평균)' },
+    korea_2026:  { title:'정책브리핑 - 2026년 4~5세 무상교육·보육 확대', url:'https://www.korea.kr/news/policyNewsView.do?newsId=148958981', desc:'4~5세 지원 확대 정책' },
+    korea_2025:  { title:'정책브리핑 - 2025년 하반기 5세 교육비·보육료 지원', url:'https://www.korea.kr/news/policyNewsView.do?newsId=148946743', desc:'사립유치원 월 11만, 공립유치원 월 2만 추가 지원' },
+    newsis_eng:  { title:'뉴시스 - 서울 영어유치원 비용 보도', url:'https://www.newsis.com/view/NISX20250610_0003206753', desc:'서울 영어유치원 월평균 135만6365원 수준 보도' },
+    mt_eng:      { title:'머니투데이 - 영유 월평균 비용 보도', url:'https://www.mt.co.kr/policy/2025/03/13/2025031310213963136', desc:'영유 월평균 154만5000원 수준 보도' },
+    private_elem:{ title:'사립초 평균 학비 기사(대표 사례)', url:'https://www.mk.co.kr/news/society/11266327', desc:'사립초 연간 학비 약 1,241만원 수준 기사' },
+    alt_school:  { title:'서울경제 - 대안학교 평균 학비 기사', url:'https://www.sedaily.com/NewsView/2GQ90W4V4P', desc:'연 평균 718만원, 통합형 844만원 수준 보도' },
+    alt_case:    { title:'안골마을학교 - 비용 사례', url:'https://angolmaeulschool.org/admissions/', desc:'비인가 대안교육기관 실제 비용 사례' },
+    sis:         { title:'Seoul International School - Tuition', url:'https://www.siskorea.org/admissions/tuition-fees', desc:'국제학교 대표 사례' },
+    dalton:      { title:'Dalton School - Tuition', url:'https://daltonschool.kr/admission/tuition.php', desc:'국제학교 대표 사례' },
+    sfs:         { title:'Seoul Foreign School - Tuition & Fees', url:'https://www.seoulforeign.org/admissions/tuition-and-fees', desc:'외국인학교 대표 사례' },
+    academyinfo: { title:'교육부 2025년 4월 대학정보공시 분석 결과', url:'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=103257&lev=0&m=020402&opType=N&page=1&s=moe&searchType=null&statusYN=W', desc:'4년제 평균 등록금 710.65만원' },
+    academyinfo_mobile:{ title:'대학알리미 모바일', url:'https://m.academyinfo.go.kr/', desc:'평균 등록금 조회용 포털' }
+  };
+
+  const stageData = {
+    kindergarten:[
+      { id:'public_k',   name:'공립유치원',      annual:240000,   years:3, label:'연 24만원',       color:'mint',   source:['korea_2025','korea_2026'] },
+      { id:'private_k',  name:'사립유치원',      annual:1320000,  years:3, label:'연 132만원',      color:'blue',   source:['korea_2025','korea_2026'] },
+      { id:'english_k',  name:'영어유치원(영유)', annual:17400000, years:3, label:'연 1,740만원',   color:'orange', source:['newsis_eng','mt_eng'] },
+      { id:'alt_early',  name:'대안형 유아교육', annual:6000000,  years:3, label:'연 600만원(추정)',color:'violet', source:['alt_case'] }
+    ],
+    elementary:[
+      { id:'public_elem_basic', name:'공립초 기본형',      annual:1000000,  years:6, label:'연 100만원(추정)', color:'mint',   source:['karic','moe_hs'] },
+      { id:'public_elem_plus',  name:'공립초 + 평균 사교육',annual:5196000,  years:6, label:'연 519.6만원',    color:'blue',   source:['private_ed'] },
+      { id:'private_elem',      name:'사립초',             annual:14000000, years:6, label:'연 1,400만원',   color:'orange', source:['private_elem'] },
+      { id:'intl_elem',         name:'국제/외국인학교',     annual:32000000, years:6, label:'연 3,200만원',   color:'pink',   source:['sis','dalton','sfs'] },
+      { id:'alt_elem',          name:'대안학교',            annual:7180000,  years:6, label:'연 718만원',     color:'violet', source:['alt_school'] }
+    ],
+    middle:[
+      { id:'public_mid_basic', name:'공립중 기본형',       annual:1200000,  years:3, label:'연 120만원(추정)', color:'mint',   source:['karic'] },
+      { id:'public_mid_plus',  name:'공립중 + 평균 사교육', annual:5532000,  years:3, label:'연 553.2만원',   color:'blue',   source:['private_ed'] },
+      { id:'private_mid',      name:'사립중',              annual:8000000,  years:3, label:'연 800만원(대표값)',color:'orange',source:['private_ed'] },
+      { id:'intl_mid',         name:'국제/외국인학교',      annual:34000000, years:3, label:'연 3,400만원',   color:'pink',   source:['sis','dalton','sfs'] },
+      { id:'alt_mid',          name:'대안학교',             annual:7180000,  years:3, label:'연 718만원',     color:'violet', source:['alt_school'] }
+    ],
+    high:[
+      { id:'public_high_basic', name:'일반고 기본형',       annual:1500000,  years:3, label:'연 150만원(추정)', color:'mint',   source:['moe_hs'] },
+      { id:'public_high_plus',  name:'일반고 + 평균 사교육', annual:5988000,  years:3, label:'연 598.8만원',   color:'blue',   source:['private_ed'] },
+      { id:'special_high',      name:'자사고/특목고',        annual:12000000, years:3, label:'연 1,200만원(대표값)',color:'orange',source:['moe_hs'] },
+      { id:'intl_high',         name:'국제/외국인학교',      annual:36000000, years:3, label:'연 3,600만원',   color:'pink',   source:['sis','sfs'] },
+      { id:'alt_high',          name:'대안학교',             annual:8440000,  years:3, label:'연 844만원',     color:'violet', source:['alt_school'] }
+    ],
+    university:[
+      { id:'domestic_public',  name:'국내 국공립대',                annual:4240000,  years:4, label:'연 424만원',    color:'mint',   source:['academyinfo','academyinfo_mobile'] },
+      { id:'domestic_private', name:'국내 사립대',                  annual:8000000,  years:4, label:'연 800만원',    color:'blue',   source:['academyinfo'] },
+      { id:'us',               name:'해외대학 - 미국',              annual:70000000, years:4, label:'연 7,000만원',  color:'pink',   source:['academyinfo_mobile'] },
+      { id:'uk',               name:'해외대학 - 영국',              annual:55000000, years:3, label:'연 5,500만원',  color:'orange', source:['academyinfo_mobile'] },
+      { id:'global_other',     name:'해외대학 - 캐나다/호주/싱가포르 등', annual:50000000, years:4, label:'연 5,000만원', color:'violet',source:['academyinfo_mobile'] },
+      { id:'eu_budget',        name:'해외대학 - 독일/네덜란드 등',  annual:25000000, years:3, label:'연 2,500만원',  color:'sky',    source:['academyinfo_mobile'] }
+    ]
+  };
+
+  const stageMeta = {
+    kindergarten:{ name:'유치원',   start:3,  end:5  },
+    elementary:  { name:'초등학교', start:6,  end:11 },
+    middle:      { name:'중학교',   start:12, end:14 },
+    high:        { name:'고등학교', start:15, end:17 },
+    university:  { name:'대학교',   start:18, end:21 }
+  };
+
+  const selectIds = {
+    kindergarten:'kindergartenRoute', elementary:'elementaryRoute',
+    middle:'middleRoute', high:'highRoute', university:'universityRoute'
+  };
+
+  function formatWon(n){
+    if(n>=100000000) return (n/100000000).toFixed(2).replace(/\.00$/,'')+'억 원';
+    if(n>=10000) return Math.round(n/10000).toLocaleString('ko-KR')+'만 원';
+    return n.toLocaleString('ko-KR')+'원';
+  }
+
+  function yearsRemaining(age, stage, route){
+    if(stage==='kindergarten'){ if(age<3) return 3; if(age>5) return 0; return 6-age; }
+    if(stage==='elementary')  { if(age<6) return 6; if(age>11) return 0; return 12-age; }
+    if(stage==='middle')      { if(age<12) return 3; if(age>14) return 0; return 15-age; }
+    if(stage==='high')        { if(age<15) return 3; if(age>17) return 0; return 18-age; }
+    if(stage==='university')  { const total=route?.years||4; if(age<18) return total; return Math.max(0,total-(age-18)); }
+    return 0;
+  }
+
+  function populateSelects(){
+    Object.entries(selectIds).forEach(([stage,id])=>{
+      document.getElementById(id).innerHTML = stageData[stage]
+        .map(item=>`<option value="${item.id}">${item.name} · ${item.label}</option>`).join('');
+    });
+    document.getElementById('kindergartenRoute').value = 'private_k';
+    document.getElementById('elementaryRoute').value   = 'public_elem_plus';
+    document.getElementById('middleRoute').value       = 'public_mid_plus';
+    document.getElementById('highRoute').value         = 'public_high_plus';
+    document.getElementById('universityRoute').value   = 'domestic_private';
+  }
+
+  function renderSources(){
+    document.getElementById('sourceCards').innerHTML = Object.values(sources).map(s=>`
+      <div class="source-card">
+        <h4><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></h4>
+        <p>${s.desc}</p>
+      </div>`).join('');
+  }
+
+  function calc(){
+    const age = Math.max(0, Number(document.getElementById('age').value||0));
+    const picks = {};
+    Object.entries(selectIds).forEach(([stage,id])=>{
+      picks[stage] = stageData[stage].find(x=>x.id===document.getElementById(id).value);
+    });
+    let total=0, totalYears=0, maxStage={name:'-',amount:0};
+    const breakdown=[];
+    Object.entries(picks).forEach(([stage,item])=>{
+      const years=yearsRemaining(age,stage,item);
+      const cost=years*item.annual;
+      total+=cost; totalYears+=years;
+      if(cost>maxStage.amount) maxStage={name:`${stageMeta[stage].name} · ${item.name}`,amount:cost};
+      breakdown.push({stage:stageMeta[stage].name,route:item.name,years,annual:item.annual,cost});
+    });
+    document.getElementById('totalCost').textContent   = formatWon(total);
+    document.getElementById('yearsLeft').textContent   = totalYears+'년';
+    document.getElementById('avgPerYear').textContent  = totalYears ? formatWon(total/totalYears) : '-';
+    document.getElementById('maxStage').textContent    = maxStage.name;
+    document.getElementById('stageBreakdown').innerHTML= breakdown.map(b=>`
+      <div class="stage-item">
+        <div><strong>${b.stage} · ${b.route}</strong>
+          <span>남은 기간 ${b.years}년 · 연 ${formatWon(b.annual)}</span></div>
+        <div><strong>${formatWon(b.cost)}</strong></div>
+      </div>`).join('');
+  }
+
+  function syncTarget(){
+    const map={domestic_private:'domestic_private',us:'us',uk:'uk',global_other:'global_other',eu_budget:'eu_budget'};
+    document.getElementById('universityRoute').value = map[document.getElementById('target').value];
+  }
+
+  function resetDefaults(){
+    document.getElementById('age').value='5';
+    document.getElementById('target').value='domestic_private';
+    document.getElementById('kindergartenRoute').value='private_k';
+    document.getElementById('elementaryRoute').value='public_elem_plus';
+    document.getElementById('middleRoute').value='public_mid_plus';
+    document.getElementById('highRoute').value='public_high_plus';
+    document.getElementById('universityRoute').value='domestic_private';
     calc();
+  }
 
-    document.getElementById('calcBtn').addEventListener('click', calc);
-    document.getElementById('resetBtn').addEventListener('click', resetDefaults);
-    document.getElementById('target').addEventListener('change', () => { syncTargetToUniversity(); calc(); });
-    Object.values(selectIds).forEach(id => document.getElementById(id).addEventListener('change', calc));
-    document.getElementById('age').addEventListener('input', calc);
-  </script>
+  populateSelects();
+  renderSources();
+  calc();
+
+  document.getElementById('calcBtn').addEventListener('click', calc);
+  document.getElementById('resetBtn').addEventListener('click', resetDefaults);
+  document.getElementById('target').addEventListener('change', ()=>{ syncTarget(); calc(); });
+  Object.values(selectIds).forEach(id=>document.getElementById(id).addEventListener('change', calc));
+  document.getElementById('age').addEventListener('input', calc);
+</script>
 </body>
 </html>
